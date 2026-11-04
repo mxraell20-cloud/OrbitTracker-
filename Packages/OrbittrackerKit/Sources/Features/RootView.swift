@@ -9,7 +9,7 @@ public struct RootView: View {
         GlobeView()
             .ignoresSafeArea()
             .overlay(alignment: .bottom) {
-                Text("Daten: CelesTrak")
+                Text("Daten: CelesTrak · Bild: NASA Earth Observatory")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding()

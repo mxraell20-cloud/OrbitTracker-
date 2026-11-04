@@ -27,7 +27,8 @@ let package = Package(
         // Erde, Satelliten, Bahnlinien, Kamera (RealityKit)
         .target(
             name: "GlobeRenderer",
-            dependencies: ["OrbitCore"]
+            dependencies: ["OrbitCore"],
+            resources: [.process("Resources")]
         ),
         // Screens, Filter, Suche, Detailansicht
         .target(
@@ -38,6 +39,10 @@ let package = Package(
             name: "OrbitCoreTests",
             dependencies: ["OrbitCore"],
             resources: [.copy("Fixtures")]
+        ),
+        .testTarget(
+            name: "GlobeRendererTests",
+            dependencies: ["GlobeRenderer"]
         ),
     ]
 )

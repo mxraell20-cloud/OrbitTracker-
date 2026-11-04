@@ -1,18 +1,60 @@
+import os
 import RealityKit
 import SwiftUI
 
-/// Platzhalter für den Globus. Texturen, Satelliten und Kamera folgen in Phase 1.
+/// Der 3D-Globus. Satelliten folgen in Aufgabe 5.
 public struct GlobeView: View {
+    @State private var camera = OrbitCamera.start
+    // Letzter Stand der laufenden Gesten. Die Kamera wird nur um die Änderung seitdem bewegt,
+    // damit Drehen und Zoomen gleichzeitig funktionieren.
+    @State private var lastDrag = CGSize.zero
+    @State private var lastMagnification = 1.0
+
+    private static let cameraName = "Camera"
+
     public init() {}
 
     public var body: some View {
         RealityView { content in
-            let earth = ModelEntity(
-                mesh: .generateSphere(radius: 0.1),
-                materials: [SimpleMaterial(color: .blue, isMetallic: false)]
-            )
-            content.add(earth)
+            let cameraEntity = PerspectiveCamera()
+            cameraEntity.name = Self.cameraName
+            cameraEntity.look(at: .zero, from: camera.position, relativeTo: nil)
+            content.add(cameraEntity)
+
+            do {
+                content.add(try await EarthEntity.make())
+            } catch {
+                Logger(subsystem: "Orbittracker", category: "Globe").error("Erde nicht geladen: \(error)")
+            }
+        } update: { content in
+            // Läuft jedes Mal, wenn sich `camera` ändert.
+            guard let cameraEntity = content.entities.first(where: { $0.name == Self.cameraName }) else { return }
+            cameraEntity.look(at: .zero, from: camera.position, relativeTo: nil)
         }
+        .gesture(dragGesture)
+        .simultaneousGesture(zoomGesture)
+        .background(.black)
+    }
+
+    private var dragGesture: some Gesture {
+        DragGesture()
+            .onChanged { value in
+                camera = camera.rotated(
+                    dragX: value.translation.width - lastDrag.width,
+                    dragY: value.translation.height - lastDrag.height
+                )
+                lastDrag = value.translation
+            }
+            .onEnded { _ in lastDrag = .zero }
+    }
+
+    private var zoomGesture: some Gesture {
+        MagnifyGesture()
+            .onChanged { value in
+                camera = camera.zoomed(by: value.magnification / lastMagnification)
+                lastMagnification = value.magnification
+            }
+            .onEnded { _ in lastMagnification = 1 }
     }
 }
 
