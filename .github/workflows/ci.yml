@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install swiftformat swiftlint
+      - name: SwiftFormat
+        run: swiftformat --lint .
+      - name: SwiftLint
+        run: swiftlint lint
+
+  package-tests:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: OrbittrackerKit-Tests
+        working-directory: Packages/OrbittrackerKit
+        run: swift test
+
+  app:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+      - name: App bauen und testen
+        run: |
+          xcodebuild test \
+            -project Orbittracker.xcodeproj \
+            -scheme Orbittracker \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -skip-testing:OrbittrackerUITests \
+            CODE_SIGNING_ALLOWED=NO

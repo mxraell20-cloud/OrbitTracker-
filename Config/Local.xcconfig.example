@@ -1,0 +1,10 @@
+// Persönliche Signing-Einstellungen. Wird NICHT eingecheckt.
+//
+// 1. Diese Datei nach Config/Local.xcconfig kopieren.
+// 2. Team-ID eintragen: Xcode → Settings → Accounts → Team auswählen,
+//    oder developer.apple.com → Membership details.
+// 3. Mit einem kostenlosen Apple-Account braucht jeder ein eigenes Präfix,
+//    weil Bundle-IDs pro Team eindeutig sein müssen.
+
+DEVELOPMENT_TEAM = ABCDE12345
+BUNDLE_ID_PREFIX = de.deinname

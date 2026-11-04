@@ -1,0 +1,29 @@
+included:
+  - Orbittracker
+  - OrbittrackerTests
+  - OrbittrackerUITests
+  - Packages/OrbittrackerKit/Sources
+  - Packages/OrbittrackerKit/Tests
+
+excluded:
+  - Packages/OrbittrackerKit/.build
+  - DerivedData
+
+# Formatierung übernimmt SwiftFormat, damit sich die Tools nicht widersprechen.
+disabled_rules:
+  - trailing_comma
+  - opening_brace
+
+opt_in_rules:
+  - empty_count
+  - first_where
+  - sorted_imports
+  - unused_import
+
+line_length:
+  warning: 140
+  error: 200
+
+# Bahnmechanik nutzt Formelzeichen wie x, y, z, e, i.
+identifier_name:
+  min_length: 1

@@ -1,0 +1,13 @@
+// Gemeinsame Build-Einstellungen für alle Entwickler. Wird eingecheckt.
+//
+// Persönliche Werte (Team-ID, eigenes Bundle-ID-Präfix) gehören in
+// Config/Local.xcconfig. Vorlage: Config/Local.xcconfig.example
+
+// Platzhalter, bis die endgültige Bundle-ID feststeht.
+BUNDLE_ID_PREFIX = test
+
+DEVELOPMENT_TEAM =
+
+// Das Fragezeichen macht die Datei optional: Fehlt sie (z. B. in der CI),
+// baut das Projekt trotzdem, nur ohne Signing.
+#include? "Local.xcconfig"

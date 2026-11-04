@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Xcode: persönliche Einstellungen (Fensterlayout, Breakpoints, Scheme-Auswahl)
+xcuserdata/
+*.xcuserstate
+
+# Xcode: Build-Ausgaben
+DerivedData/
+build/
+*.xcresult
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Persönliches Signing (siehe Config/Local.xcconfig.example)
+Config/Local.xcconfig
