@@ -1,0 +1,17 @@
+//
+//  OrbittrackerApp.swift
+//  Orbittracker
+//
+//  Created by Lucas Lange on 04.11.26.
+//
+
+import SwiftUI
+
+@main
+struct OrbittrackerApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
