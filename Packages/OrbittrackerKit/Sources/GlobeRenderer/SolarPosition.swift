@@ -8,8 +8,7 @@ enum SolarPosition {
     /// Gibt die Richtung vom Erdmittelpunkt zur Sonne zurück.
     static func directionToSun(at date: Date) -> SIMD3<Float> {
 
-        /// Wir verwenden UTC, damit Zeitzonen und Sommerzeit
-        /// die astronomische Berechnung nicht verfälschen.
+        /// Wir verwenden UTC, damit Zeitzonen und Sommerzeit die astronomische Berechnung nicht verfälschen.
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
 
