@@ -16,3 +16,6 @@ build/
 
 # Persönliches Signing (siehe Config/Local.xcconfig.example)
 Config/Local.xcconfig
+
+# graphify: Zwischenspeicher, wird lokal neu erzeugt
+graphify-out/cache/

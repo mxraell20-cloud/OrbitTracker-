@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthEntity.swift": {
-    "mtime": 1793819611.9459136,
-    "seen": 1793819849.9030788,
-    "ast_hash": "3026f2e0e54dea153587bb6b4f30cb19",
+    "mtime": 1795602115.700473,
+    "seen": 1795602348.0833,
+    "ast_hash": "ca44e10ca703b41546d9d02cd861218a",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthMesh.swift": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/GlobeView.swift": {
-    "mtime": 1793819611.9472928,
-    "seen": 1793819849.903081,
-    "ast_hash": "0677ce4649c9d11f81167211b2b1ac45",
+    "mtime": 1795602135.10587,
+    "seen": 1795602348.083303,
+    "ast_hash": "ef2410e4071ff95045d77dd4b539871d",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/OrbitCamera.swift": {
@@ -204,15 +204,33 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793819845.2348535,
-    "seen": 1793819849.903095,
-    "ast_hash": "b3e585980e8e3b75fa792eae4c35fb9e",
+    "mtime": 1795601658.0711114,
+    "seen": 1795602348.0833228,
+    "ast_hash": "c084107a671c6b8610918e0d8af69675",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/earth_day_8k.jpg": {
     "mtime": 1793808545.7358704,
     "seen": 1793819849.903095,
     "ast_hash": "af281c656c95b92dcef9b14ff4270334",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/NightLightsTexture.swift": {
+    "mtime": 1795601658.0651739,
+    "seen": 1795602348.083304,
+    "ast_hash": "66a04b00b88777c14a442d37286c24b9",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SolarPosition.swift": {
+    "mtime": 1795601658.070209,
+    "seen": 1795602348.0833092,
+    "ast_hash": "94f2f717b37a10e66b9fe3351f6584cf",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/earth_night_lights.jpg": {
+    "mtime": 1795601658.0692322,
+    "seen": 1795602348.083325,
+    "ast_hash": "3af236155df1693d61eb89f7fef987d1",
     "semantic_hash": ""
   }
 }
