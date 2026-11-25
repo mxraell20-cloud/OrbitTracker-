@@ -2,6 +2,7 @@
 import simd
 import Testing
 
+/// Prüft Drehrichtung, Zoom und die Grenzen der Kamera.
 struct OrbitCameraTests {
     @Test func startsAboveGreenwich() {
         #expect(simd_distance(OrbitCamera.start.position, SIMD3(0, 0, 4.5)) < 1e-6)

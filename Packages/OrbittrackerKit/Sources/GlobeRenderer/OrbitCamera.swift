@@ -1,6 +1,10 @@
 import OrbitCore
 
-
+/// Die Kamera, die um die Erde kreist. Die Erde selbst bleibt stehen.
+///
+/// - Merkt sich Breite, Länge und Abstand der Kamera.
+/// - Dreht beim Wischen und zoomt beim Spreizen der Finger.
+/// - Hält die Grenzen ein: höchstens 80° Breite, nicht zu nah, nicht zu weit.
 struct OrbitCamera: Equatable {
     /// Höchste Breite, über die die Kamera darf. Verhindert, dass die Erde über den Pol kippt.
     static let latitudeLimit = 80.0

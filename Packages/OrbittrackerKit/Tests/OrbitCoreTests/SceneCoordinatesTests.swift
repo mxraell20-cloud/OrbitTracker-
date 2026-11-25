@@ -2,6 +2,7 @@ import OrbitCore
 import simd
 import Testing
 
+/// Prüft, dass Breite und Länge an der richtigen Stelle der Kugel landen.
 struct SceneCoordinatesTests {
     @Test(arguments: [
         // Breite, Länge, erwartete Position

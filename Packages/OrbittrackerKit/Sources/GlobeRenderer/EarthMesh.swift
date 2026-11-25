@@ -3,6 +3,10 @@ import RealityKit
 
 /// Baut die Erdoberfläche als Dreiecksnetz.
 ///
+/// - Teilt die Kugel in 128 × 64 Felder nach Längen- und Breitengraden.
+/// - Teilt jedes Feld in zwei Dreiecke.
+/// - Gibt jedem Eckpunkt die passende Stelle im Erdbild (Texturkoordinate).
+///
 /// Wir bauen die Kugel selbst statt `MeshResource.generateSphere`, damit die Textur
 /// genau zu `SceneCoordinates` passt. Satelliten und Erde nutzen so dieselbe Rechnung.
 @MainActor

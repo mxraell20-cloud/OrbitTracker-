@@ -2,8 +2,14 @@ import Foundation
 import RealityKit
 
 /// Die Erde als 3D-Objekt: Dreiecksnetz aus `EarthMesh` mit der NASA-Textur.
+///
+/// - Lädt das 8K-Erdbild aus dem App-Paket.
+/// - Legt es als Material ohne Licht auf das Dreiecksnetz.
 @MainActor
 enum EarthEntity {
+    /// Was beim Laden der Erde schiefgehen kann.
+    ///
+    /// - `textureMissing`: Das Erdbild fehlt im App-Paket.
     enum LoadError: Error {
         case textureMissing
     }

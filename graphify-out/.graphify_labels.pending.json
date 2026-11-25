@@ -1,0 +1,17 @@
+{
+  "0": "SatelliteCategory",
+  "1": "TrackedSatellite",
+  "2": "Teil A – Aufgaben",
+  "3": "GlobeView",
+  "4": "MarkerColor",
+  "5": "steps",
+  "6": "OrbitCamera",
+  "7": "StubURLProtocol",
+  "8": ".decode",
+  "9": "Foundation",
+  "10": ".elements",
+  "11": "OrbittrackerTests",
+  "12": ".swiftlint.yml",
+  "13": "PackageDescription",
+  "14": "prepare-earth-texture.sh"
+}

@@ -9,6 +9,10 @@ import Features
 import GlobeRenderer
 import SwiftUI
 
+/// Startpunkt der App.
+///
+/// - iOS ruft sie beim Öffnen der App als Erstes auf (`@main`).
+/// - Öffnet ein Fenster und zeigt darin `RootView`.
 @main
 struct OrbittrackerApp: App {
     var body: some Scene {

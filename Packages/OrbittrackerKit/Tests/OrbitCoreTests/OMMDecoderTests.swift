@@ -3,6 +3,7 @@ import Foundation
 import SatelliteKit
 import Testing
 
+/// Prüft, dass CelesTrak-JSON richtig gelesen wird und die ISS-Bahn plausibel ist.
 struct OMMDecoderTests {
     @Test func decodesISSFromCelesTrakJSON() throws {
         let elements = try OMMDecoder.decode(fixture("iss-omm"))
@@ -20,10 +21,5 @@ struct OMMDecoderTests {
         let radiusKm = try iss.position(minsAfterEpoch: 0).magnitude()
 
         #expect((6_600 ... 6_900).contains(radiusKm))
-    }
-
-    private func fixture(_ name: String) throws -> Data {
-        let url = try #require(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
-        return try Data(contentsOf: url)
     }
 }

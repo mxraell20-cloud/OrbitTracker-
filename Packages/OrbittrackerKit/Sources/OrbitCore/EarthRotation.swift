@@ -1,0 +1,40 @@
+import Foundation
+import SatelliteKit
+import simd
+
+/// Umrechnung zwischen den beiden Koordinatensystemen der Bahnberechnung.
+///
+/// - Sagt, wie weit sich die Erde zu einer Uhrzeit gedreht hat (Sternzeit).
+/// - Rechnet SGP4-Positionen (TEME) in erdfeste Positionen (ECEF) um.
+/// - Sagt, wie weit sich ein Bahnring in der Szene mitdrehen muss.
+///
+/// Die beiden Systeme:
+/// - TEME: SGP4 rechnet hier. Die Achsen stehen fest zu den Sternen, die Erde dreht sich darunter.
+/// - ECEF: Die Achsen drehen sich mit der Erde. x zeigt auf Breite 0° / Länge 0°, z zum Nordpol.
+public enum EarthRotation {
+    /// Wie weit sich die Erde gerade gedreht hat (Sternzeit, GMST), in Grad.
+    public static func siderealDegrees(at date: Date) -> Double {
+        zeroMeanSiderealTime(julianDate: date.julianDate)
+    }
+
+    /// Dreht eine TEME-Position um die Erdachse in erdfeste Koordinaten (ECEF).
+    ///
+    /// Polbewegung und die Abweichung von UTC zu UT1 lassen wir weg. Der Fehler bleibt unter 1 km.
+    public static func temeToECEF(_ teme: SIMD3<Double>, siderealDegrees: Double) -> SIMD3<Double> {
+        let angle = siderealDegrees * .pi / 180
+        return SIMD3(
+            cos(angle) * teme.x + sin(angle) * teme.y,
+            -sin(angle) * teme.x + cos(angle) * teme.y,
+            teme.z
+        )
+    }
+
+    /// Wie weit sich alles, was im Raum stillsteht, in der Szene von `start` bis `end` mitdreht.
+    ///
+    /// Die Szene dreht sich mit der Erde. Ein Bahnring steht aber fast fest zu den Sternen und wandert
+    /// deshalb in der Szene langsam um die Nordachse (+Y) nach Westen, rund 15° pro Stunde.
+    public static func sceneRotation(from start: Date, to end: Date) -> simd_quatf {
+        let degrees = siderealDegrees(at: end) - siderealDegrees(at: start)
+        return simd_quatf(angle: Float(-degrees * .pi / 180), axis: SIMD3(0, 1, 0))
+    }
+}

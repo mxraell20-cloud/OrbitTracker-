@@ -2,7 +2,7 @@
 
 iOS-App für iPhone und iPad: eine interaktive 3D-Erde, um die echte Satelliten (ISS, Starlink …) in Echtzeit kreisen. Satelliten lassen sich filtern, zoomen und antippen, um Höhe, Geschwindigkeit und Umlaufzeit zu sehen.
 
-> **Stand:** Das Projektgerüst steht (siehe [Teil B](#teil-b--projektstand)). [Aufgabe 1: Erdkugel](#1-erdkugel) läuft: Die Erde mit NASA-Textur ist drehbar. Als Nächstes kommt eine eigene Kamerasteuerung mit Zoomgrenzen.
+> **Stand:** Das Projektgerüst steht (siehe [Teil B](#teil-b--projektstand)). Die Erde mit NASA-Textur lässt sich drehen und zoomen ([Aufgabe 1](#1-erdkugel)). Raumstationen, GPS, Galileo, Wetter- und Wissenschaftssatelliten fliegen live um die Erde und lassen sich über das Menü oben rechts ein- und ausschalten. Jeder Satellit hat seinen Bahnring, die ISS einen kräftigeren. Angedockte Module und Raumschiffe zählen als ein Punkt mit ihrer Station. Oben in der Mitte steht die Uhrzeit.
 
 ## Inhalt
 
@@ -35,12 +35,12 @@ iOS-App für iPhone und iPad: eine interaktive 3D-Erde, um die echte Satelliten 
 | # | Aufgabe | Bereich | Modul | Braucht vorher | Status |
 |---|---|---|---|---|---|
 | 1 | [Erdkugel](#1-erdkugel) | 3D | GlobeRenderer | – | in Arbeit |
-| 2 | [Bahndaten holen](#2-bahndaten-holen) | Daten | OrbitCore | – | offen |
-| 3 | [Positionen berechnen](#3-positionen-berechnen) | Bahnmechanik | OrbitCore | 2 | offen |
-| 4 | [In Erdkoordinaten umrechnen](#4-in-erdkoordinaten-umrechnen) | Bahnmechanik | OrbitCore | 3 | offen |
-| 5 | [Satelliten anzeigen](#5-satelliten-anzeigen) | 3D | GlobeRenderer | 1, 4 | offen |
+| 2 | [Bahndaten holen](#2-bahndaten-holen) | Daten | OrbitCore | – | in Arbeit |
+| 3 | [Positionen berechnen](#3-positionen-berechnen) | Bahnmechanik | OrbitCore | 2 | in Arbeit |
+| 4 | [In Erdkoordinaten umrechnen](#4-in-erdkoordinaten-umrechnen) | Bahnmechanik | OrbitCore | 3 | größtenteils fertig |
+| 5 | [Satelliten anzeigen](#5-satelliten-anzeigen) | 3D | GlobeRenderer | 1, 4 | in Arbeit (bis einige Hundert) |
 | 6 | [Antippen und Details](#6-antippen-und-details) | UI/UX | Features | 5 | offen |
-| 7 | [Filter, Suche, Bahnlinien](#7-filter-suche-bahnlinien) | UI/UX | Features | 6 | offen |
+| 7 | [Filter, Suche, Bahnlinien](#7-filter-suche-bahnlinien) | UI/UX | Features | 6 | begonnen (Menü) |
 
 Aufgabe 1 und die Aufgaben 2 bis 4 hängen nicht voneinander ab. Sie können **parallel** von verschiedenen Leuten umgesetzt werden und treffen sich bei Aufgabe 5:
 
@@ -134,12 +134,12 @@ Wir laden **keine Positionen**, sondern die Bahndaten. Die Positionen berechnet 
 ### Muss
 
 - [ ] **Schnittstelle `ElementsSource`** („gib mir die Bahndaten für Gruppe X"). So lässt sich die Quelle austauschen, und Tests nutzen eine Fake-Quelle statt des Internets.
-- [ ] **`CelesTrakSource`**: lädt `https://celestrak.org/NORAD/elements/gp.php?GROUP=<gruppe>&FORMAT=json` mit `URLSession` und gibt die Antwort an `OMMDecoder`.
-- [ ] **Gruppen für den Start** festlegen, z. B. `stations` (ISS, Tiangong), `starlink`, `gps-ops`, `weather`.
-- [ ] **Cache auf dem Gerät**: die JSON-Antwort pro Gruppe mit Zeitstempel speichern. Ort: Application Support, nicht Caches, denn den Caches-Ordner darf iOS jederzeit leeren.
-- [ ] **Abrufregel**: nur neu laden, wenn der Cache älter als **3 Stunden** ist. Geprüft wird beim App-Start und wenn die App wieder in den Vordergrund kommt. Kein Laden im Hintergrund.
+- [ ] **`CelesTrakClient`** lädt `https://celestrak.org/NORAD/elements/gp.php?…&FORMAT=json` mit `URLSession` und gibt die Antwort an `OMMDecoder`. Fertig für einzelne Satelliten (`CATNR=25544`), Gruppen (`GROUP=…`) fehlen noch.
+- [x] **Gruppen für den Start**: `stations`, `gps-ops`, `galileo`, `weather`, `science` (`SatelliteCategory`). `starlink` ist im Menü, aber ausgegraut bis Aufgabe 5. Geladen wird eine Gruppe erst, wenn sie eingeschaltet ist, mit eigener Cache-Datei pro Gruppe.
+- [x] **Cache auf dem Gerät**: die JSON-Antwort pro Gruppe mit Zeitstempel speichern. Ort: Application Support, nicht Caches, denn den Caches-Ordner darf iOS jederzeit leeren.
+- [ ] **Abrufregel**: nur neu laden, wenn der Cache älter als **3 Stunden** ist. Geprüft wird beim App-Start und wenn die App wieder in den Vordergrund kommt. Kein Laden im Hintergrund. Beim App-Start fertig, beim Zurückkehren in den Vordergrund noch nicht.
 - [ ] **Erster Start ohne Internet**: ein mitgelieferter Datensatz im App-Bundle als Notlösung, mit Hinweis auf sein Alter.
-- [ ] **Fehler abfangen**: kein Netz, Zeitüberschreitung, Server-Fehler, Sperre durch CelesTrak (HTTP 403), kaputtes JSON. In allen Fällen die alten Daten behalten, einen Hinweis zeigen und nie abstürzen.
+- [ ] **Fehler abfangen**: kein Netz, Zeitüberschreitung, Server-Fehler, Sperre durch CelesTrak (HTTP 403), kaputtes JSON. In allen Fällen die alten Daten behalten, einen Hinweis zeigen und nie abstürzen. Alte Daten behalten und Fehlerseiten nicht speichern ist fertig und getestet, der Hinweis in der App fehlt noch.
 - [ ] **Fehlerhafte Einzeldatensätze überspringen**, statt die ganze Gruppe zu verwerfen. Der jetzige `OMMDecoder` verwirft bei einem einzigen Fehler alles.
 - [ ] **Doppelte Satelliten** (die in mehreren Gruppen stehen) über die NORAD-ID zusammenführen.
 - [ ] **Veraltete Datensätze aussortieren**, z. B. mit einer Epoch älter als 30 Tage, weil die Berechnung dann unbrauchbar wird.
@@ -171,9 +171,9 @@ Die App lädt beim Start echte Daten und fragt innerhalb von 3 Stunden nicht ern
 
 ### Muss
 
-- [ ] **Pro Satellit einmal** `Satellite(elements:)` erzeugen und behalten. Das Erzeugen ist teurer als das Rechnen.
-- [ ] **Zeit umrechnen**: Minuten seit Epoch = (jetzt − Epoch des Datensatzes) in Minuten.
-- [ ] **Position** (km) und **Geschwindigkeit** (km/s) mit SatelliteKit (SGP4) berechnen.
+- [x] **Pro Satellit einmal** `Satellite(elements:)` erzeugen und behalten. Das Erzeugen ist teurer als das Rechnen.
+- [x] **Zeit umrechnen**: Minuten seit Epoch = (jetzt − Epoch des Datensatzes) in Minuten.
+- [ ] **Position** (km) und **Geschwindigkeit** (km/s) mit SatelliteKit (SGP4) berechnen. Position fertig (`TrackedSatellite`), Geschwindigkeit fehlt noch.
 - [ ] **Rechen-Engine im Hintergrund**, z. B. als `actor`. Sie gibt dem Renderer fertige Positionslisten und blockiert nie den Main Thread.
 - [ ] **Taktung nach unserer Regel**: sichtbare Satelliten flüssig, verdeckte 1× pro Sekunde. Dafür braucht die Engine die Kameraposition vom Renderer.
 - [ ] **Verdeckt-Prüfung**: Liegt die Erde zwischen Kamera und Satellit? Rechnerisch: Schneidet die Linie Kamera → Satellit die Erdkugel?
@@ -209,12 +209,12 @@ Ein Raster auf der Kugel ist dafür **nicht** nötig: Die Positionen sind genaue
 
 ### Muss
 
-- [ ] **TEME → ECEF**: um die Erdachse drehen, und zwar um den Winkel der Erddrehung zur aktuellen Uhrzeit (Sternzeit, GMST). Die Polbewegung lassen wir weg, der Fehler ist in der Darstellung nicht zu sehen.
+- [x] **TEME → ECEF**: um die Erdachse drehen, und zwar um den Winkel der Erddrehung zur aktuellen Uhrzeit (Sternzeit, GMST, aus SatelliteKit). Die Polbewegung lassen wir weg, der Fehler bleibt unter 1 km (`EarthRotation`).
 - [ ] **ECEF → Breite, Länge, Höhe** (WGS84) für die Detailansicht.
-- [ ] **ECEF → Szene**: km durch 6.371 teilen (Maßstab aus Aufgabe 1) und die Achsen anpassen. In ECEF zeigt z zum Nordpol, in RealityKit zeigt y nach oben.
-- [ ] **Passend zur Textur**: Längengrad 0 der Rechnung muss auf Greenwich der Textur liegen.
+- [x] **ECEF → Szene**: km durch 6.371 teilen (Maßstab aus Aufgabe 1) und die Achsen anpassen. In ECEF zeigt z zum Nordpol, in RealityKit zeigt y nach oben.
+- [x] **Passend zur Textur**: Längengrad 0 der Rechnung muss auf Greenwich der Textur liegen. Getestet gegen SatelliteKit (`eci2geo`) und im Simulator mit wheretheiss.at abgeglichen.
 - [ ] **Tests gegen das Vallado-SGP4-Testset** für die SGP4-Positionen.
-- [ ] **Tests für die Umrechnung**: bekannte Sternzeit zu festen Zeitpunkten, Beispielpositionen mit bekannter Breite und Länge.
+- [x] **Tests für die Umrechnung**: Beispiel TEME → ECEF aus Vallado et al. (2006), Abweichung unter 1 km.
 
 ### Umsetzung
 
@@ -237,18 +237,22 @@ Die berechnete Breite und Länge der ISS stimmt für einen festen Zeitpunkt auf 
 ### Muss
 
 - [ ] **Alle Satelliten in einem Mesh** zeichnen, nicht jeden als eigenes 3D-Objekt. Tausende einzelne `ModelEntity`s sind zu langsam. Ab iOS 18 geht das mit `LowLevelMesh`, das die Positionen direkt in den Grafikspeicher schreibt.
-- [ ] **Punkte mit fester Bildschirmgröße**: Sie bleiben beim Zoomen gleich groß.
-- [ ] **Farben nach Gruppe**, z. B. Stationen, Starlink, GPS, Wetter.
-- [ ] **ISS hervorheben**: größer und mit Namen.
+- [x] **Punkte mit fester Bildschirmgröße**: Sie bleiben beim Zoomen gleich groß (`SatelliteLayer.markerSize`). Wichtig für GPS und GEO, die sonst riesig vor der Kamera hängen.
+- [x] **Farben nach Gruppe**: Stationen gelb, GPS grün, Galileo blau, Wetter cyan, Wissenschaft lila, Starlink orange. Dieselben Farben im Menü.
+- [x] **Bahnringe für alle Satelliten**, halb durchsichtig in der Gruppenfarbe. Ferne Bahnen sind dicker, damit man sie aus der Entfernung noch sieht.
+- [x] **Angedockte Objekte zusammenfassen**: CelesTrak führt z. B. Sojus, Progress und Dragon an der ISS als eigene Objekte mit derselben Bahn. Liegen zwei Objekte weniger als 10 km auseinander, wird daraus ein Punkt (`TrackedSatellite.mergingDocked`). Das Menü zeigt z. B. „9 Objekte · 11 angedockt“.
+- [ ] **ISS hervorheben**: größer und mit Namen. Bisher ist die ISS ein größerer gelber Punkt mit kräftigerem Bahnring (`SatelliteLayer`), noch ohne Namen.
 - [ ] **Flüssige Bewegung** mit 60 fps, ohne Springen.
 - [ ] **Positionen übernehmen** aus den Aufgaben 3 und 4, ohne den Main Thread zu bremsen.
 - [ ] **Verdeckte Satelliten** werden von der Erde automatisch verdeckt und nur 1× pro Sekunde neu positioniert.
-- [ ] **Zustände anzeigen**: Ladeanzeige, solange keine Daten da sind, und ein Fehlertext, wenn das Laden scheitert.
+- [ ] **Zustände anzeigen**: Ladeanzeige, solange keine Daten da sind, und ein Fehlertext, wenn das Laden scheitert. Im Menü steht pro Gruppe „lädt …“ oder „nicht geladen“. Auf dem Globus selbst fehlt noch ein Hinweis.
 
 ### Später
 
 - [ ] Größe nach Objekttyp, Trümmer dezent darstellen
 - [ ] Leuchtspur in Flugrichtung
+- [ ] Bahnringe, die dicht an der Kamera vorbeilaufen, ausblenden oder dünner zeichnen. Beim Startabstand (4,5 Erdradien) steht die Kamera innerhalb der geostationären Bahnen (6,6 Erdradien), deren Ringe dann quer durchs Bild laufen.
+- [ ] Bahnringe abschaltbar machen, wenn viele Gruppen gleichzeitig an sind
 
 ### Fertig, wenn
 
@@ -278,6 +282,8 @@ Mindestens die Anzahl aus dem Performance-Test (Aufgabe 3) läuft flüssig auf e
 
 - [ ] Kamera folgt dem ausgewählten Satelliten
 - [ ] Favoriten, Teilen
+- [ ] Bei Raumstationen die **angedockten Raumschiffe** auflisten (steht schon in `TrackedSatellite.dockedNames`).
+- [ ] **Bild oder 3D-Modell** des Satelliten in der Detailkarte. Kostenlose Modelle: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources) (u. a. ISS als GLB, ohne Copyright, NASA-Richtlinien beachten), [ESA Scifleet](https://www.cosmos.esa.int/web/esac-csa/scifleet) (Lizenz vorher prüfen). Für RealityKit nach USDZ umwandeln (Reality Converter). Auf dem Globus selbst nur sehr nah herangezoomt und stark vergrößert sinnvoll, weil die ISS (109 m) im Maßstab winzig ist.
 
 ### Fertig, wenn
 
@@ -293,11 +299,12 @@ Man kann die ISS antippen, und die Karte zeigt Höhe, Geschwindigkeit und Umlauf
 
 ### Muss
 
-- [ ] **Filter nach Gruppe**: jede Gruppe ein- und ausschaltbar.
+- [x] **Filter nach Gruppe**: jede Gruppe ein- und ausschaltbar, im Seitenmenü rechts (Knopf mit drei Strichen oben rechts, `SatelliteMenu`).
 - [ ] **Filter nach Bahnhöhe**: LEO (bis 2.000 km), MEO, GEO (~35.786 km).
 - [ ] **Suche** nach Name oder NORAD-ID. Ein Treffer wird ausgewählt, und die Kamera fliegt hin.
-- [ ] **Bahnlinie** für den ausgewählten Satelliten: eine Umlaufzeit vorausberechnen (z. B. 200 Punkte) und als Linie zeichnen.
-- [ ] **Filter bleiben gespeichert**, auch nach einem Neustart.
+- [ ] **Bahnlinie** für den ausgewählten Satelliten: eine Umlaufzeit vorausberechnen (z. B. 200 Punkte) und als Linie zeichnen. Für die ISS schon da: 180 Punkte, als dünner Schlauch (`OrbitLineMesh`), weil RealityKit auf dem iPhone keine Linien kennt.
+- [x] **Filter bleiben gespeichert**, auch nach einem Neustart (`@AppStorage`).
+- [x] **Uhrzeit** oben in der Mitte, sekundengenau. Es ist dieselbe Uhrzeit, für die die Satelliten gezeichnet werden. Bei einer späteren Zeitsteuerung zeigt sie also automatisch die simulierte Zeit.
 
 ### Später
 
@@ -324,9 +331,9 @@ Man kann nach „ISS" suchen, Starlink ausblenden und die Bahnlinie der ISS sehe
 | Welche Gruppen beim Start geladen werden | Aufgabe 2 |
 | Wie viele Satelliten maximal gleichzeitig: alle oder nur gewählte Gruppen? | nach dem Performance-Test (Aufgabe 3) |
 | Aktualisierungsrate der sichtbaren Objekte: jedes Frame oder mit Interpolation | nach dem Performance-Test (Aufgabe 3) |
-| Bahnlinie in TEME oder ECEF | Aufgabe 7 |
 | Endgültige Bundle-ID (aktuell Platzhalter `test.Orbittracker`) | vor dem ersten TestFlight-Build |
 | Monetarisierung: kostenlos, Pro-Version oder Abo? | vor dem Release |
+| Uhr in Ortszeit (aktuell) oder zusätzlich UTC | bei Aufgabe 6 |
 
 ---
 
@@ -426,6 +433,7 @@ Damit es bei Tausenden Objekten flüssig bleibt, gilt:
 - **Sichtbare Objekte** (auf der Seite der Erde, die zur Kamera zeigt, und im Bild) werden flüssig aktualisiert und richtig gerendert.
 - **Objekte hinter der Erde** werden nur **einmal pro Sekunde** neu berechnet.
 - Die Berechnung läuft im Hintergrund, nie auf dem Main Thread.
+- **Bahnringe** werden nur alle 30 Minuten neu berechnet. Dazwischen dreht `EarthRotation.sceneRotation` sie mit der Erde mit, weil eine Bahn fast fest zu den Sternen steht.
 - Wie genau die sichtbaren Objekte aktualisiert werden (jedes Frame oder mit Interpolation), entscheiden wir nach dem Performance-Test in [Aufgabe 3](#3-positionen-berechnen).
 
 ### Tests
@@ -445,6 +453,7 @@ Damit es bei Tausenden Objekten flüssig bleibt, gilt:
 - **SwiftFormat** formatiert (`.swiftformat`), **SwiftLint** prüft Regeln (`.swiftlint.yml`). Die CI prüft beides.
 - Vor dem Commit: `swiftformat .` und `swiftlint`.
 - Kommentare und README auf Deutsch, Code-Bezeichner auf Englisch.
+- Jeder Typ (`struct`, `class`, `enum`) bekommt über sich einen Doc-Kommentar: ein Satz, was er ist, dann kurze Stichpunkte, was er macht.
 
 ### Git
 
@@ -484,3 +493,8 @@ Deshalb:
 | 2026-11-04 | Erdkugel wird selbst gebaut (`EarthMesh`), nicht mit `generateSphere` |
 | 2026-11-04 | Startansicht über dem Land des Nutzers, ermittelt aus der Region-Einstellung, **ohne Standortdaten** |
 | 2026-11-04 | Eigene Kamerasteuerung statt `.orbit`: Kamera höchstens bis **80° Nord/Süd**, Zoom von 1,3 bis 25 Erdradien |
+| 2026-11-04 | **ISS** als erstes Beispiel: gelber Punkt, Position 1× pro Sekunde |
+| 2026-11-04 | Bahnlinie als **geschlossener Ring im Raum** (TEME, mit der aktuellen Erddrehung umgerechnet), nicht als Spur über dem Boden |
+| 2026-11-04 | **Seitenmenü rechts** mit Schaltern pro Gruppe, Start nur mit Raumstationen |
+| 2026-11-04 | **Bahnringe für alle Satelliten**, ISS kräftiger. Objekte unter 10 km Abstand werden zu einem Punkt zusammengefasst (angedockte Module und Raumschiffe) |
+| 2026-11-04 | **Starlink** erst mit gemeinsamem Mesh (Aufgabe 5), bis dahin ausgegraut |
