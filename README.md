@@ -91,7 +91,7 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
   2. Falls keine Region gesetzt ist: Zeitzone (`TimeZone.current`, z. B. `Europe/Berlin`) → grobe Position
   3. Sonst: Breite 0° / Länge 0° wie bisher
 - [ ] **Doppeltippen** setzt die Ansicht zurück, und zwar auf diese Startansicht.
-- [ ] **Licht**: eine gerichtete Lichtquelle als Sonne, damit die Kugel räumlich wirkt. Bis dahin zeigt `UnlitMaterial` die Textur ohne Licht.
+- [x] **Licht**: eine gerichtete Lichtquelle als Sonne, damit die Kugel räumlich wirkt. Bis dahin zeigt `UnlitMaterial` die Textur ohne Licht.
 - [x] **Hintergrund**: Schwarz. Ein Sternenhimmel kann später kommen.
 - [ ] Läuft auf **iPhone und iPad**, im Hoch- und Querformat. Bisher nur auf dem iPhone im Hochformat getestet.
 - [x] **Quellenangabe** für die Textur in der App („Bild: NASA Earth Observatory").
@@ -101,10 +101,10 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 
 ### Später
 
-- [ ] **Tag-Nacht-Grenze** nach dem echten Sonnenstand, Nachtseite mit Stadtlichtern (NASA Black Marble)
-- [ ] **Wolken und Wetter**: eine zweite, etwas größere Kugel mit durchsichtiger Wolkentextur. Zuerst ein festes Bild, später live (z. B. NASA GIBS). Lizenz und Aktualisierung vorher prüfen.
+- [x] **Tag-Nacht-Grenze** nach dem echten Sonnenstand, Nachtseite mit Stadtlichtern (NASA Black Marble)
+- [x] **Wolken und Wetter**: eine zweite, etwas größere Kugel mit durchsichtiger Wolkentextur. Zuerst ein festes Bild, später live (z. B. NASA GIBS). Lizenz und Aktualisierung vorher prüfen.
 - [ ] **Atmosphäre** als leichter Leuchtrand
-- [ ] **Gitter** aus Längen- und Breitengraden, **Ländergrenzen**, beides ein- und ausblendbar
+- [x] **Gitter** aus Längen- und Breitengraden, **Ländergrenzen**, beides ein- und ausblendbar
 - [ ] **Eigener Standort** als Markierung (braucht die Standortfreigabe)
 - [ ] **Schärfere Textur** (21600 × 10800) für nahes Zoomen. Muss in mindestens zwei Kacheln geteilt werden, weil die GPU höchstens 16.384 Pixel pro Seite lädt. `EarthMesh.patch` kann dafür schon Ausschnitte der Erde bauen.
 - [ ] **Nahansicht mit MapKit**: Beim sehr nahen Zoom oder Tippen auf einen Ort (z. B. Raketenstartplatz) zu Apples Satellitenkarte wechseln. Die NASA-Karten sind dafür zu grob (beste Stufe 500 m pro Pixel).
