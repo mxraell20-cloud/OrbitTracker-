@@ -72,9 +72,9 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 | Stufe | Inhalt | Status |
 |---|---|---|
 | 1a | Kugel mit 8K-Textur, Drehen, Zoomen | Kugel, Drehen und Zoomen mit Grenzen fertig. Offen: Nachschwingen, Doppeltippen, Startansicht |
-| 1b | Sonnenlicht nach Datum und Uhrzeit, Tag-Nacht-Grenze mit Stadtlichtern | fertig  |
-| 1c | Wolken, glänzende Ozeane, Relief | offen |
-| 1d | Ländergrenzen als Linien ([Natural Earth](https://www.naturalearthdata.com), gemeinfrei) | offen |
+| 1b | Sonnenlicht nach Datum und Uhrzeit, Tag-Nacht-Grenze mit Stadtlichtern | fertig |
+| 1c | Wolken, glänzende Ozeane, Relief | Wolken und Relief fertig, glänzende Ozeane keine Ahnung |
+| 1d | Ländergrenzen als Linien ([Natural Earth](https://www.naturalearthdata.com), gemeinfrei) | fertig |
 | 1e | Atmosphäre als Leuchtrand | offen |
 
 ### Muss
