@@ -22,7 +22,8 @@ let package = Package(
         // Datenabruf, Cache, SGP4, Koordinaten
         .target(
             name: "OrbitCore",
-            dependencies: ["SatelliteKit"]
+            dependencies: ["SatelliteKit"],
+            resources: [.process("Resources")]
         ),
         // Erde, Satelliten, Bahnlinien, Kamera (RealityKit)
         .target(

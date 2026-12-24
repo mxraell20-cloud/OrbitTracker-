@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "Orbittracker/OrbittrackerApp.swift": {
-    "mtime": 1793819611.943514,
-    "seen": 1793819849.903071,
-    "ast_hash": "045a316d32f9a80f2e5295475aebe9ee",
+    "mtime": 1797419136.7779987,
+    "seen": 1797419213.5688288,
+    "ast_hash": "7ecbbe981f5b9079c301f3fd4f9b1d8f",
     "semantic_hash": ""
   },
   "OrbittrackerTests/OrbittrackerTests.swift": {
@@ -48,123 +48,15 @@
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Package.swift": {
-    "mtime": 1793811298.1614716,
-    "seen": 1793819849.903074,
-    "ast_hash": "1e1c2cca46c48240ccba0079dfc43af0",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/Features/RootView.swift": {
-    "mtime": 1793819611.9481342,
-    "seen": 1793819849.903075,
-    "ast_hash": "336850f5bfd9df4d51361cb09d8da071",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/Features/SatelliteCatalog.swift": {
-    "mtime": 1793819611.9493062,
-    "seen": 1793819849.9030762,
-    "ast_hash": "86b5fb800342cb8ddb956e9145b269d5",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/Features/SatelliteCategory.swift": {
-    "mtime": 1793819611.9488409,
-    "seen": 1793819849.9030771,
-    "ast_hash": "648a2878e9805885e6b907a1c1a11adc",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/Features/SatelliteMenu.swift": {
-    "mtime": 1793819611.9494667,
-    "seen": 1793819849.9030778,
-    "ast_hash": "f6ab4dac7c384c70b680fbbebe979714",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthEntity.swift": {
-    "mtime": 1795602115.700473,
-    "seen": 1795602348.0833,
-    "ast_hash": "ca44e10ca703b41546d9d02cd861218a",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthMesh.swift": {
-    "mtime": 1793819611.945696,
-    "seen": 1793819849.9030788,
-    "ast_hash": "6e581ba97347e2b95521981ee462fa8a",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/GlobeSatellite.swift": {
-    "mtime": 1793819611.9470427,
-    "seen": 1793819849.90308,
-    "ast_hash": "ee7a4a6d4d330d2c6ed3ad335580fa83",
+    "mtime": 1797421262.9766748,
+    "seen": 1797421877.911832,
+    "ast_hash": "f01d94db54d00c45898a16510d364558",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/GlobeView.swift": {
-    "mtime": 1795602135.10587,
-    "seen": 1795602348.083303,
-    "ast_hash": "ef2410e4071ff95045d77dd4b539871d",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/OrbitCamera.swift": {
-    "mtime": 1793819611.946368,
-    "seen": 1793819849.903082,
-    "ast_hash": "5ada69b9150f16e64ebb94ef90fe04a4",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/OrbitLineMesh.swift": {
-    "mtime": 1793819611.9468205,
-    "seen": 1793819849.903083,
-    "ast_hash": "e1400f3ad28dc9c4a424faa7e7eafa5d",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteLayer.swift": {
-    "mtime": 1793819533.4241412,
-    "seen": 1793819849.903083,
-    "ast_hash": "a1ca73a52d6235aab6c82d838fae0006",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/OrbitCore/CelesTrakClient.swift": {
-    "mtime": 1793819611.9452603,
-    "seen": 1793819849.903084,
-    "ast_hash": "fc0a550f9acadd573b96b0434abeb630",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/OrbitCore/EarthRotation.swift": {
-    "mtime": 1793819611.9442186,
-    "seen": 1793819849.903085,
-    "ast_hash": "19f4344f7277a906e6763ed5ec74f776",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/OrbitCore/OMMDecoder.swift": {
-    "mtime": 1793819623.2942388,
-    "seen": 1793819849.9030862,
-    "ast_hash": "542d4d699dd39888e638d5d9df7c1d85",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/OrbitCore/SceneCoordinates.swift": {
-    "mtime": 1793819611.943979,
-    "seen": 1793819849.9030862,
-    "ast_hash": "6769853f243e698af691932fe91c8503",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/OrbitCore/TrackedSatellite.swift": {
-    "mtime": 1793819498.0555143,
-    "seen": 1793819849.9030871,
-    "ast_hash": "48d8e54e1eb72a594378e02d4a332bc6",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/OrbitCameraTests.swift": {
-    "mtime": 1793819611.9522943,
-    "seen": 1793819849.903088,
-    "ast_hash": "c7e7b201a59fe32a245b9fcfe62246ee",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/CelesTrakClientTests.swift": {
-    "mtime": 1793819611.951964,
-    "seen": 1793819849.9030888,
-    "ast_hash": "ac2e6a79087b30e1dcc3b25db38eebb4",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/EarthRotationTests.swift": {
-    "mtime": 1793819611.9513211,
-    "seen": 1793819849.9030888,
-    "ast_hash": "fa9897ecd464be820d9ef210d8ec0447",
+    "mtime": 1798045326.9373732,
+    "seen": 1798046149.7115111,
+    "ast_hash": "a78bf303ffa6c487611aaff36be79414",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Tests/OrbitCoreTests/Fixtures/iss-omm.json": {
@@ -173,28 +65,10 @@
     "ast_hash": "24788a05bc73446dfc883396c8962763",
     "semantic_hash": ""
   },
-  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/OMMDecoderTests.swift": {
-    "mtime": 1793819611.9499416,
-    "seen": 1793819849.903091,
-    "ast_hash": "8da4a59ae640877250a09175798360cc",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/SceneCoordinatesTests.swift": {
-    "mtime": 1793819611.9511225,
-    "seen": 1793819849.903092,
-    "ast_hash": "c042898dd6d09da9a668ffdfa35db7e0",
-    "semantic_hash": ""
-  },
   "Packages/OrbittrackerKit/Tests/OrbitCoreTests/TestFixtures.swift": {
     "mtime": 1793813393.5650213,
     "seen": 1793819849.903092,
     "ast_hash": "503640af580c3a26d484672b099fed8e",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/TrackedSatelliteTests.swift": {
-    "mtime": 1793819611.9515483,
-    "seen": 1793819849.903093,
-    "ast_hash": "6532fe9a8c4d9d36890c867d8ee18432",
     "semantic_hash": ""
   },
   "Scripts/prepare-earth-texture.sh": {
@@ -204,9 +78,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795601658.0711114,
-    "seen": 1795602348.0833228,
-    "ast_hash": "c084107a671c6b8610918e0d8af69675",
+    "mtime": 1798046147.2052794,
+    "seen": 1798046149.711549,
+    "ast_hash": "af43eb22bbf5f6b706b5e598c380a78a",
     "semantic_hash": ""
   },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/earth_day_8k.jpg": {
@@ -215,22 +89,304 @@
     "ast_hash": "af281c656c95b92dcef9b14ff4270334",
     "semantic_hash": ""
   },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/NightLightsTexture.swift": {
-    "mtime": 1795601658.0651739,
-    "seen": 1795602348.083304,
-    "ast_hash": "66a04b00b88777c14a442d37286c24b9",
-    "semantic_hash": ""
-  },
-  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SolarPosition.swift": {
-    "mtime": 1795601658.070209,
-    "seen": 1795602348.0833092,
-    "ast_hash": "94f2f717b37a10e66b9fe3351f6584cf",
-    "semantic_hash": ""
-  },
   "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/earth_night_lights.jpg": {
     "mtime": 1795601658.0692322,
     "seen": 1795602348.083325,
     "ast_hash": "3af236155df1693d61eb89f7fef987d1",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/MainScreen.swift": {
+    "mtime": 1798045980.332869,
+    "seen": 1798046149.711497,
+    "ast_hash": "57a127ab640aaec2de088874f37bdba5",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/SatelliteGroup.swift": {
+    "mtime": 1797541512.2323549,
+    "seen": 1797541558.950274,
+    "ast_hash": "8c3977d90364556048d8094e43abe288",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/SatelliteGroupLoader.swift": {
+    "mtime": 1797541512.2328131,
+    "seen": 1797541558.9502752,
+    "ast_hash": "1dfcf2521ea500dff8c418ac69a724c9",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/CityLightsImageMaker.swift": {
+    "mtime": 1797424082.8580077,
+    "seen": 1797424113.8818738,
+    "ast_hash": "692fbf979ae5ac509e7a75e5dbc788d8",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthModelBuilder.swift": {
+    "mtime": 1797424082.8521607,
+    "seen": 1797424113.881876,
+    "ast_hash": "bdfb508355d0be79d6fd5cbcbfb86e54",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/EarthSphereShape.swift": {
+    "mtime": 1797424082.869482,
+    "seen": 1797424113.881876,
+    "ast_hash": "a723ee4decae8db445e4a556b8420a66",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/GlobeCamera.swift": {
+    "mtime": 1798045282.0931997,
+    "seen": 1798046149.71151,
+    "ast_hash": "8fb91f3511fb857b3984d5f54afaed96",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteDrawer.swift": {
+    "mtime": 1797540595.999083,
+    "seen": 1797541558.9502878,
+    "ast_hash": "f6668330f0fbfb4a8977966d493b104c",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteOnGlobe.swift": {
+    "mtime": 1797424082.8557956,
+    "seen": 1797424113.881881,
+    "ast_hash": "a53bdd03aaeeb27a7fac9843ef269642",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SunPositionCalculator.swift": {
+    "mtime": 1797424082.853113,
+    "seen": 1797424113.8818822,
+    "ast_hash": "f1f2b93cb510b22a11b8318d8365494a",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/EarthRotationCalculator.swift": {
+    "mtime": 1797418888.1952372,
+    "seen": 1797419213.568844,
+    "ast_hash": "37e1150795e8ad1f0d7e5466a31be180",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/InternetConnectionMonitor.swift": {
+    "mtime": 1797418850.1602447,
+    "seen": 1797419213.568845,
+    "ast_hash": "5117be2052a65615fba0712d83cea371",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/OrbitDataDecoder.swift": {
+    "mtime": 1797418850.1538084,
+    "seen": 1797419213.568846,
+    "ast_hash": "006659932c9f39a1f29e1164a8db561c",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/OrbitDataDownloader.swift": {
+    "mtime": 1797418850.1570122,
+    "seen": 1797419213.568846,
+    "ast_hash": "ef02b9854968ef2c56de955458ef142b",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/SatelliteTracker.swift": {
+    "mtime": 1797541512.2377036,
+    "seen": 1797541558.950301,
+    "ast_hash": "16ff8be9ed235c69da3a024247506435",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/ScenePositionConverter.swift": {
+    "mtime": 1797541512.231234,
+    "seen": 1797541558.950301,
+    "ast_hash": "b9aa1b7264760a0f56b4adb25190eed9",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/GlobeCameraTests.swift": {
+    "mtime": 1798045326.7835016,
+    "seen": 1798046149.711532,
+    "ast_hash": "af10e4b2b0ce4a3929e908dce73d715f",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/EarthRotationCalculatorTests.swift": {
+    "mtime": 1797419180.659467,
+    "seen": 1797419213.5688498,
+    "ast_hash": "f8f4dac552b0f8603c9e61a3171abc3d",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/OrbitDataDecoderTests.swift": {
+    "mtime": 1797540719.4647787,
+    "seen": 1797541558.950309,
+    "ast_hash": "a3cd426bc6da13f5f6a7891899c4594c",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/OrbitDataDownloaderTests.swift": {
+    "mtime": 1797540719.4958181,
+    "seen": 1797541558.95031,
+    "ast_hash": "fe1f1c22531ef117c9bf94293c6008ce",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/SatelliteTrackerTests.swift": {
+    "mtime": 1797540719.4676874,
+    "seen": 1797541558.950311,
+    "ast_hash": "c82b8c0cd5596326899694a7b852e004",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/ScenePositionConverterTests.swift": {
+    "mtime": 1797419128.1797533,
+    "seen": 1797419213.568853,
+    "ast_hash": "62de5a45c97ce7037ab1cf6bc7062265",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/SideMenu.swift": {
+    "mtime": 1798045326.7821293,
+    "seen": 1798046149.711502,
+    "ast_hash": "8051d3b8282b9c19f979177efb9e53fe",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/UserLocationTracker.swift": {
+    "mtime": 1797421460.32319,
+    "seen": 1797421877.911838,
+    "ast_hash": "090b9e5361d21c734691e62eb7354841",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/AtmosphereGlowBuilder.swift": {
+    "mtime": 1797424082.8842115,
+    "seen": 1797424113.881873,
+    "ast_hash": "d3d24d7508af57586fac3dc9fa76687f",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/CloudLayerBuilder.swift": {
+    "mtime": 1797424082.8532653,
+    "seen": 1797424113.881875,
+    "ast_hash": "b563793ff9fd5b5b5192cf9dda8c90d9",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/MapLinesBuilder.swift": {
+    "mtime": 1797424082.8702583,
+    "seen": 1797424113.881879,
+    "ast_hash": "803c8cb04ec160a68ceee271660d34ff",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/country_borders.json": {
+    "mtime": 1797421257.623024,
+    "seen": 1797421877.9118469,
+    "ast_hash": "3a81f6a70d2cad2f845b3386442ea78e",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/UserLocationMarker.swift": {
+    "mtime": 1797421430.9063745,
+    "seen": 1797421877.911851,
+    "ast_hash": "8fb11d0d27cc83f821116e7fd0ff342d",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/Resources/country_centers.json": {
+    "mtime": 1797421257.5917962,
+    "seen": 1797421877.9118562,
+    "ast_hash": "bf3bd37c2e46f3f173a367af8c289a24",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/Resources/time_zone_positions.json": {
+    "mtime": 1797421257.5958364,
+    "seen": 1797421877.911857,
+    "ast_hash": "fb0d2ed5311914c1e2b38361716a195f",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/StartLocationFinder.swift": {
+    "mtime": 1797421287.9152632,
+    "seen": 1797421877.91186,
+    "ast_hash": "f2d1a79b1f4c6f6e5f3e5b489cf36749",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/MapLinesBuilderTests.swift": {
+    "mtime": 1797424052.9591973,
+    "seen": 1797424113.8818932,
+    "ast_hash": "b9cc1b9d3c7f1f7b98250c0ee7564e3e",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/StartLocationFinderTests.swift": {
+    "mtime": 1797540719.462185,
+    "seen": 1797541558.9503129,
+    "ast_hash": "494564638458ae40ed245eacec8f03d7",
+    "semantic_hash": ""
+  },
+  "Scripts/prepare-map-data.py": {
+    "mtime": 1797421251.9354854,
+    "seen": 1797421877.91187,
+    "ast_hash": "0b15e2dbc5ca2cc722d1876f07694b0e",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/Resources/clouds_4k.jpg": {
+    "mtime": 1797421258.5039282,
+    "seen": 1797421877.911871,
+    "ast_hash": "426e93c52c47a64ba75854f14b2965d4",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/AdjustableTube.swift": {
+    "mtime": 1797424077.2325013,
+    "seen": 1797424113.881871,
+    "ast_hash": "77087103517d59fc96c50b4639bf4989",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/Features/SatelliteDetailView.swift": {
+    "mtime": 1798045980.336698,
+    "seen": 1798046149.711499,
+    "ast_hash": "d08eb2c567a9220b3a191967b1e0f7ef",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteModelCatalog.swift": {
+    "mtime": 1798046147.205885,
+    "seen": 1798046149.711516,
+    "ast_hash": "35c4fc6bf862876958fd11b6ed3d9b9e",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteModelView.swift": {
+    "mtime": 1798045980.3413393,
+    "seen": 1798046149.711518,
+    "ast_hash": "a936a2df0b3a1319965b1445b7ffbc70",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteTapFinder.swift": {
+    "mtime": 1797541171.038366,
+    "seen": 1797541558.950291,
+    "ast_hash": "975c8bb0a3b52e76cee3cb93e8a9dcf9",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/OrbitCore/SatelliteDetails.swift": {
+    "mtime": 1797541007.8694167,
+    "seen": 1797541558.9503,
+    "ast_hash": "589f65ab5de4dda86a203b4028245173",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/SatelliteModelCatalogTests.swift": {
+    "mtime": 1798046040.6267169,
+    "seen": 1798046149.7115352,
+    "ast_hash": "e099fb9a2cf08f08d5907e73f08e5213",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/SatelliteTapFinderTests.swift": {
+    "mtime": 1797541171.0411134,
+    "seen": 1797541558.950306,
+    "ast_hash": "e8b33e82b43212773e2f629bc527ddd4",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/OrbitCoreTests/SatelliteDetailsTests.swift": {
+    "mtime": 1797541007.8699408,
+    "seen": 1797541558.95031,
+    "ast_hash": "e898cf5853f94d41d522f28adf8a8074",
+    "semantic_hash": ""
+  },
+  "Scripts/convert-satellite-models.py": {
+    "mtime": 1797541438.861532,
+    "seen": 1797541558.950315,
+    "ast_hash": "d271876b83949b2141036b0ba719b8ad",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/ModelPose.swift": {
+    "mtime": 1798045282.0915546,
+    "seen": 1798046149.711513,
+    "ast_hash": "d11ca213efc2dbb43f0ceaf00760a5f3",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Sources/GlobeRenderer/SatelliteModelScene.swift": {
+    "mtime": 1798046040.6264143,
+    "seen": 1798046149.7115169,
+    "ast_hash": "d5844d1696d971163e1d47b542ac3f00",
+    "semantic_hash": ""
+  },
+  "Packages/OrbittrackerKit/Tests/GlobeRendererTests/ModelPoseTests.swift": {
+    "mtime": 1798045326.7839746,
+    "seen": 1798046149.711534,
+    "ast_hash": "d9c79e5bb9040f28119bca1ae366cfe5",
     "semantic_hash": ""
   }
 }
