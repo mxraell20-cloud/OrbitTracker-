@@ -75,7 +75,7 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 | 1b | Sonnenlicht nach Datum und Uhrzeit, Tag-Nacht-Grenze mit Stadtlichtern | fertig |
 | 1c | Wolken, glänzende Ozeane, Relief | Wolken und Relief fertig, glänzende Ozeane keine Ahnung |
 | 1d | Ländergrenzen als Linien ([Natural Earth](https://www.naturalearthdata.com), gemeinfrei) | fertig |
-| 1e | Atmosphäre als Leuchtrand | offen |
+| 1e | Atmosphäre als Leuchtrand | fertig |
 
 ### Muss
 
@@ -103,7 +103,7 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 
 - [x] **Tag-Nacht-Grenze** nach dem echten Sonnenstand, Nachtseite mit Stadtlichtern (NASA Black Marble)
 - [x] **Wolken und Wetter**: eine zweite, etwas größere Kugel mit durchsichtiger Wolkentextur. Zuerst ein festes Bild, später live (z. B. NASA GIBS). Lizenz und Aktualisierung vorher prüfen.
-- [ ] **Atmosphäre** als leichter Leuchtrand
+- [x] **Atmosphäre** als leichter Leuchtrand
 - [x] **Gitter** aus Längen- und Breitengraden, **Ländergrenzen**, beides ein- und ausblendbar
 - [ ] **Eigener Standort** als Markierung (braucht die Standortfreigabe)
 - [ ] **Schärfere Textur** (21600 × 10800) für nahes Zoomen. Muss in mindestens zwei Kacheln geteilt werden, weil die GPU höchstens 16.384 Pixel pro Seite lädt. `EarthMesh.patch` kann dafür schon Ausschnitte der Erde bauen.
