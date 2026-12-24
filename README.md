@@ -2,7 +2,7 @@
 
 iOS-App für iPhone und iPad: eine interaktive 3D-Erde, um die echte Satelliten (ISS, Starlink …) in Echtzeit kreisen. Satelliten lassen sich filtern, zoomen und antippen, um Höhe, Geschwindigkeit und Umlaufzeit zu sehen.
 
-> **Stand:** Das Projektgerüst steht (siehe [Teil B](#teil-b--projektstand)). Die Erde mit NASA-Textur lässt sich drehen und zoomen ([Aufgabe 1](#1-erdkugel)). Raumstationen, GPS, Galileo, Wetter- und Wissenschaftssatelliten fliegen live um die Erde und lassen sich über das Menü oben rechts ein- und ausschalten. Die Sonne beleuchtet die Erde nach dem echten Sonnenstand, auf der Nachtseite leuchten die Städte. Jeder Satellit hat seinen Bahnring, die ISS einen kräftigeren. Angedockte Module und Raumschiffe zählen als ein Punkt mit ihrer Station. Oben in der Mitte steht die Uhrzeit.
+> **Stand:** Das Projektgerüst steht (siehe [Teil B](#teil-b--projektstand)). Die Erde mit NASA-Textur lässt sich drehen und zoomen ([Aufgabe 1](#1-erdkugel)). Raumstationen, GPS, Galileo, Wetter- und Wissenschaftssatelliten fliegen live um die Erde und lassen sich über das Menü oben rechts ein- und ausschalten. Die Sonne beleuchtet die Erde nach dem echten Sonnenstand, auf der Nachtseite leuchten die Städte. Jeder Satellit hat seinen Bahnring, die ISS einen kräftigeren. Angedockte Module und Raumschiffe zählen als ein Punkt mit ihrer Station. Oben in der Mitte steht die Uhrzeit. Wolken, Atmosphäre und Ländergrenzen sind eingebaut. Tippt man einen Satelliten an, öffnet sich eine Detailansicht mit Live-Werten und drehbarem 3D-Modell. Im Menü lassen sich die Gruppen aufklappen, und der Globus dreht sich zum gewählten Satelliten.
 
 ## Inhalt
 
@@ -40,7 +40,7 @@ iOS-App für iPhone und iPad: eine interaktive 3D-Erde, um die echte Satelliten 
 | 4 | [In Erdkoordinaten umrechnen](#4-in-erdkoordinaten-umrechnen) | Bahnmechanik | OrbitCore | 3 | größtenteils fertig |
 | 5 | [Satelliten anzeigen](#5-satelliten-anzeigen) | 3D | GlobeRenderer | 1, 4 | in Arbeit (bis einige Hundert) |
 | 6 | [Antippen und Details](#6-antippen-und-details) | UI/UX | Features | 5 | großteils fertig (iPad ungetestet) |
-| 7 | [Filter, Suche, Bahnlinien](#7-filter-suche-bahnlinien) | UI/UX | Features | 6 | begonnen (Menü mit Satellitenliste) |
+| 7 | [Filter, Suche, Bahnlinien](#7-filter-suche-bahnlinien) | UI/UX | Features | 6 | in Arbeit (Gruppenfilter, Satellitenliste und Bahnlinie fertig, Suche fehlt) |
 
 Aufgabe 1 und die Aufgaben 2 bis 4 hängen nicht voneinander ab. Sie können **parallel** von verschiedenen Leuten umgesetzt werden und treffen sich bei Aufgabe 5:
 
@@ -148,11 +148,12 @@ Wir laden **keine Positionen**, sondern die Bahndaten. Die Positionen berechnet 
 - [x] **Abrufregel**: nur neu laden, wenn der Cache älter als **3 Stunden** ist. Geprüft wird beim App-Start und wenn die App wieder in den Vordergrund kommt (`MainScreen`, `scenePhase`). Kein Laden im Hintergrund. Beim Start prüft die App zuerst, ob sie Internet hat (`InternetConnectionMonitor`), und fragt dann nach dem Stand der gespeicherten Daten (`OrbitDataDownloader.needsUpdate`).
 - [x] **Offline**: Ohne Internet fragt die App CelesTrak gar nicht erst, sondern zeigt die zuletzt gespeicherten Bahndaten, egal wie alt. Im Menü steht dann „Offline“. Sobald das Gerät wieder online ist, lädt die App veraltete Gruppen nach (`SatelliteGroupLoader.update`).
 - [ ] **Erster Start ohne Internet**: ein mitgelieferter Datensatz im App-Bundle als Notlösung, mit Hinweis auf sein Alter.
-- [ ] **Fehler abfangen**: kein Netz, Zeitüberschreitung, Server-Fehler, Sperre durch CelesTrak (HTTP 403), kaputtes JSON. In allen Fällen die alten Daten behalten, einen Hinweis zeigen und nie abstürzen. Alte Daten behalten und Fehlerseiten nicht speichern ist fertig und getestet. Bei fehlendem Netz zeigt das Menü einen Hinweis, bei Server-Fehlern noch nicht.
+- [x] **Fehler abfangen**: kein Netz, Zeitüberschreitung, Server-Fehler, Sperre durch CelesTrak (HTTP 403), kaputtes JSON. In allen Fällen bleiben die alten Daten erhalten, und Fehlerseiten werden nicht gespeichert. Bei fehlendem Netz zeigt das Menü einen Hinweis.
+- [ ] **Hinweis bei Server-Fehlern**, wenn noch alte Daten angezeigt werden. Bisher gibt es ihn nur bei fehlendem Netz.
 - [ ] **Fehlerhafte Einzeldatensätze überspringen**, statt die ganze Gruppe zu verwerfen. Der jetzige `OrbitDataDecoder` verwirft bei einem einzigen Fehler alles.
 - [x] **Doppelte Satelliten** (die in mehreren Gruppen stehen) über die NORAD-ID zusammenführen. Es zählt die erste eingeschaltete Gruppe (`MainScreen.visibleSatellites`).
 - [ ] **Veraltete Datensätze aussortieren**, z. B. mit einer Epoch älter als 30 Tage, weil die Berechnung dann unbrauchbar wird.
-- [ ] **Datenalter anzeigen** („Stand: vor 2 Std.").
+- [x] **Datenalter anzeigen**: In der Detailansicht steht „Stand der Bahndaten“, z. B. „vor 2 Stunden“ (`SatelliteDetailView`).
 
 ### Später
 
@@ -186,7 +187,7 @@ Die App lädt beim Start echte Daten und fragt innerhalb von 3 Stunden nicht ern
 - [x] **Position** (km) und **Geschwindigkeit** (km/s) mit SatelliteKit (SGP4) berechnen (`SatelliteTracker`, `SatelliteDetails`).
 - [ ] **Rechen-Engine im Hintergrund**, z. B. als `actor`. Sie gibt dem Renderer fertige Positionslisten und blockiert nie den Main Thread.
 - [ ] **Taktung nach unserer Regel**: sichtbare Satelliten flüssig, verdeckte 1× pro Sekunde. Dafür braucht die Engine die Kameraposition vom Renderer.
-- [ ] **Verdeckt-Prüfung**: Liegt die Erde zwischen Kamera und Satellit? Rechnerisch: Schneidet die Linie Kamera → Satellit die Erdkugel?
+- [x] **Verdeckt-Prüfung**: Liegt die Erde zwischen Kamera und Satellit? Rechnerisch: Schneidet die Linie Kamera → Satellit die Erdkugel? Fertig und getestet (`SatelliteTapFinder.isHiddenBehindEarth`), bisher nur beim Antippen genutzt. Die Taktung (Punkt darüber) nutzt sie noch nicht.
 - [x] **Werte für die Detailansicht** (`SatelliteTracker.details(at:)` → `SatelliteDetails`): Breite, Länge, Höhe, Geschwindigkeit, Umlaufzeit, Bahnneigung, niedrigster und höchster Bahnpunkt, Bahnart (LEO/MEO/GEO/elliptisch), internationale Kennung, Startjahr, Alter der Bahndaten. Getestet mit echten ISS-Daten.
 - [x] **Fehler pro Satellit abfangen**, z. B. bei bereits verglühten Objekten. Betroffene Satelliten ausblenden, nicht abstürzen (`SatelliteDrawer` blendet Punkt und Bahnring aus).
 - [ ] **Performance-Test**: Wie viele Satelliten schafft das älteste iPhone mit iOS 18 pro Sekunde? Das Ergebnis entscheidet, wie viele wir maximal zeigen und wie oft sichtbare aktualisiert werden. Ergebnis in die README schreiben.
@@ -251,11 +252,14 @@ Die berechnete Breite und Länge der ISS stimmt für einen festen Zeitpunkt auf 
 - [x] **Farben nach Gruppe**: Stationen gelb, GPS grün, Galileo blau, Wetter cyan, Wissenschaft lila, Starlink orange. Dieselben Farben im Menü.
 - [x] **Bahnringe für alle Satelliten**, halb durchsichtig in der Gruppenfarbe. Ferne Bahnen sind dicker, damit man sie aus der Entfernung noch sieht.
 - [x] **Angedockte Objekte zusammenfassen**: CelesTrak führt z. B. Sojus, Progress und Dragon an der ISS als eigene Objekte mit derselben Bahn. Liegen zwei Objekte weniger als 10 km auseinander, wird daraus ein Punkt (`SatelliteTracker.mergingDocked`). Das Menü zeigt z. B. „9 Objekte · 11 angedockt“.
-- [ ] **ISS hervorheben**: größer und mit Namen. Bisher ist die ISS ein größerer gelber Punkt mit kräftigerem Bahnring (`SatelliteDrawer`), noch ohne Namen.
+- [x] **ISS hervorheben**: größerer gelber Punkt mit kräftigerem Bahnring (`SatelliteDrawer`).
+- [ ] **Name der ISS** direkt am Punkt auf dem Globus.
 - [ ] **Flüssige Bewegung** mit 60 fps, ohne Springen.
 - [ ] **Positionen übernehmen** aus den Aufgaben 3 und 4, ohne den Main Thread zu bremsen.
-- [ ] **Verdeckte Satelliten** werden von der Erde automatisch verdeckt und nur 1× pro Sekunde neu positioniert. Das Verdecken klappt schon von selbst, bisher werden aber alle Satelliten 1× pro Sekunde neu positioniert, auch die sichtbaren.
-- [ ] **Zustände anzeigen**: Ladeanzeige, solange keine Daten da sind, und ein Fehlertext, wenn das Laden scheitert. Im Menü steht pro Gruppe „lädt …“ oder „nicht geladen“. Auf dem Globus selbst fehlt noch ein Hinweis.
+- [x] **Verdeckte Satelliten** werden von der Erde automatisch verdeckt.
+- [ ] **Sichtbare Satelliten öfter** neu positionieren als verdeckte. Bisher werden alle 1× pro Sekunde neu positioniert.
+- [x] **Zustände im Menü**: Pro Gruppe steht dort „lädt …“ oder „nicht geladen“.
+- [ ] **Zustände auf dem Globus**: Ladeanzeige, solange keine Daten da sind, und ein Fehlertext, wenn das Laden scheitert.
 
 ### Später
 
@@ -283,7 +287,8 @@ Mindestens die Anzahl aus dem Performance-Test (Aufgabe 3) läuft flüssig auf e
 - [x] Der **ausgewählte Satellit** wird hervorgehoben: größerer Punkt mit weißem Schein, kräftiger Bahnring (`SatelliteDrawer`).
 - [x] **Detailansicht** (`SatelliteDetailView`) mit drehbarem **3D-Modell** und den Werten: Gruppe, NORAD-Nummer, internationale Kennung, Startjahr, Breite/Länge, Höhe, Geschwindigkeit (km/s und km/h), Bahnart, Umlaufzeit, Bahnneigung, niedrigster/höchster Punkt, angedockte Raumschiffe, Stand der Bahndaten.
 - [x] Die Werte **aktualisieren sich live** jede Sekunde.
-- [ ] **iPhone**: Karte von unten (Sheet, halbe oder volle Höhe), der Globus bleibt bei halber Höhe sichtbar und antippbar. Fertig. **iPad**: als Fenster in der Mitte, darin Modell und Werte nebeneinander (ab 600 Punkten Breite). Noch nicht auf dem iPad getestet.
+- [x] **iPhone**: Karte von unten (Sheet, halbe oder volle Höhe), der Globus bleibt bei halber Höhe sichtbar und antippbar.
+- [ ] **iPad**: als Fenster in der Mitte, darin Modell und Werte nebeneinander (ab 600 Punkten Breite). Eingebaut, aber noch nicht auf dem iPad getestet.
 - [x] **Schließen** per Wischen nach unten, mit dem X oder durch Tippen ins Leere auf dem Globus.
 - [ ] **Barrierefreiheit**: Die Werte stehen in `LabeledContent`, VoiceOver liest „Höhe, 420 km“. Dynamic Type kommt von SwiftUI. Noch nicht mit VoiceOver ausprobiert.
 - [x] Zahlen im Format der Region, Einheiten km, km/s und km/h.
@@ -320,7 +325,7 @@ Man kann die ISS antippen, und die Karte zeigt Höhe, Geschwindigkeit und Umlauf
 - [x] **Gruppen aufklappen**: Tippen auf den Gruppennamen listet ihre Satelliten auf (Stationen mit angedockten Schiffen zuerst, dann nach Name). Fehlen die Bahndaten noch, lädt die Gruppe beim Aufklappen. Tippen auf einen Satelliten schaltet seine Gruppe ein, schließt das Menü und dreht den Globus weich dorthin, bis er **in der Bildmitte** steht (`GlobeCamera.centered`, 1 Sekunde, kürzester Weg). Der Zoom bleibt, nur bei hohen Bahnen (GPS, Galileo, geostationär) geht die Kamera weiter zurück. Eine Leiste unten zeigt den Namen und öffnet mit „Details“ die Detailansicht. Sie öffnet sich nicht von allein, weil sie die Bildmitte verdecken würde.
 - [ ] **Filter nach Bahnhöhe**: LEO (bis 2.000 km), MEO, GEO (~35.786 km).
 - [ ] **Suche** nach Name oder NORAD-ID. Ein Treffer wird ausgewählt, und die Kamera fliegt hin.
-- [ ] **Bahnlinie** für den ausgewählten Satelliten: eine Umlaufzeit vorausberechnen (z. B. 200 Punkte) und als Linie zeichnen. Bahnringe gibt es schon für alle Satelliten (180 Punkte, als dünner Schlauch mit `AdjustableTube`, weil RealityKit auf dem iPhone keine Linien kennt). Offen: den Ring des ausgewählten Satelliten hervorheben, braucht Aufgabe 6.
+- [x] **Bahnlinie** für den ausgewählten Satelliten: Sein Bahnring (180 Punkte, eine Umlaufzeit) wird kräftig hervorgehoben (`SatelliteDrawer`). Gezeichnet wird er als dünner Schlauch mit `AdjustableTube`, weil RealityKit auf dem iPhone keine Linien kennt.
 - [x] **Filter bleiben gespeichert**, auch nach einem Neustart (`@AppStorage`).
 - [x] **Uhrzeit** oben in der Mitte, sekundengenau. Es ist dieselbe Uhrzeit, für die die Satelliten gezeichnet werden. Bei einer späteren Zeitsteuerung zeigt sie also automatisch die simulierte Zeit.
 
