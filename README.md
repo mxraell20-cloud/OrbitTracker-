@@ -73,7 +73,7 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 |---|---|---|
 | 1a | Kugel mit 8K-Textur, Drehen, Zoomen | Kugel, Drehen, Zoomen und Startansicht fertig. Offen: Nachschwingen, Doppeltippen |
 | 1b | Sonnenlicht nach Datum und Uhrzeit, Tag-Nacht-Grenze mit Stadtlichtern | fertig, Nachtseite aber noch zu hell |
-| 1c | Wolken, glänzende Ozeane, Relief | Wolken als festes Bild fertig. Offen: Live-Wolken, glänzende Ozeane, Relief |
+| 1c | Wolken, glänzende Ozeane, Relief | Wolken als festes Bild fertig. Relief als fertig gemeldet, im Code aber noch nicht gefunden (bitte klären). Offen: Live-Wolken, glänzende Ozeane |
 | 1d | Ländergrenzen als Linien ([Natural Earth](https://www.naturalearthdata.com), gemeinfrei) | fertig, dazu ein Gitter aus Längen- und Breitengraden |
 | 1e | Atmosphäre als Leuchtrand | fertig |
 
@@ -101,7 +101,7 @@ Umgesetzt wird in Stufen, jede für sich lauffähig:
 
 ### Später
 
-- [x] **Tag-Nacht-Grenze** nach dem echten Sonnenstand (`SunPositionCalculator`), Nachtseite mit Stadtlichtern (`CityLightsImageMaker`, zweite Kugel knapp über der Erde). Die Sonne richtet sich nach derselben Uhrzeit wie die Satelliten. Noch auf dem iPhone prüfen, ob die Stadtlichter auf der Tagseite durchscheinen, weil sie ohne Licht gezeichnet werden. Im Simulator ist die Nachtseite noch fast so hell wie die Tagseite, die Tag-Nacht-Grenze ist kaum zu sehen. Vermutlich hellt das Umgebungslicht von RealityKit die ganze Kugel auf.
+- [x] **Tag-Nacht-Grenze** nach dem echten Sonnenstand (`SunPositionCalculator`), Nachtseite mit Stadtlichtern (NASA Black Marble, `CityLightsImageMaker`, zweite Kugel knapp über der Erde). Die Sonne richtet sich nach derselben Uhrzeit wie die Satelliten. Noch auf dem iPhone prüfen, ob die Stadtlichter auf der Tagseite durchscheinen, weil sie ohne Licht gezeichnet werden. Im Simulator ist die Nachtseite noch fast so hell wie die Tagseite, die Tag-Nacht-Grenze ist kaum zu sehen. Vermutlich hellt das Umgebungslicht von RealityKit die ganze Kugel auf.
 - [x] **Wolken**: eine zweite Kugel 0,8 % über der Erde mit durchsichtigem Wolkenbild (`CloudLayerBuilder`). Das Bild ist NASA Blue Marble Clouds (MODIS, 2001, gemeinfrei), verkleinert auf 4096 × 2048. Die Helligkeit sagt, wie deckend die Wolke ist. Die Wolken sind beleuchtet und werden nachts dunkel. Sie laden im Hintergrund nach, damit die Erde nicht auf sie wartet. Offen: Am Nordpol ist das Wolkenbild sternförmig verzogen, wie die Erdtextur (siehe „Pole verschmiert").
 - [ ] **Live-Wetter**: aktuelle Wolken statt des festen Bildes, z. B. von NASA GIBS. Lizenz und Aktualisierung vorher prüfen.
 - [x] **Atmosphäre** als leichter Leuchtrand (`AtmosphereGlowBuilder`). Eine flache Scheibe mit hellblauem Farbverlauf steht in der Erdmitte und dreht sich immer zur Kamera. Die Erde verdeckt ihre Mitte, sichtbar bleibt nur der Rand. Ein echtes Leuchten über die Erdoberfläche bräuchte einen eigenen Shader.
