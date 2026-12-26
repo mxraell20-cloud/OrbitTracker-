@@ -26,7 +26,6 @@ struct SideMenu: View {
     /// Schalter für die Ländergrenzen.
     @Binding var showsBorders: Bool
 
-
     var body: some View {
         // `ZStack` legt Ansichten übereinander, hier: Abdunklung unten, Menü oben rechts.
         ZStack(alignment: .trailing) {
@@ -73,7 +72,6 @@ struct SideMenu: View {
                             .padding(.bottom, 4)
                         displayToggle("Gitter", systemImage: "globe", isOn: $showsGrid)
                         displayToggle("Ländergrenzen", systemImage: "map", isOn: $showsBorders)
-
                     }
                     .padding(.horizontal)
                 }

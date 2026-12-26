@@ -118,7 +118,7 @@ public struct MainScreen: View {
                 await groupLoader.update(enabledGroups)
             }
         }
-    
+
         // Läuft, wenn die App in den Vordergrund oder Hintergrund wechselt.
         .onChange(of: scenePhase) { _, phase in
             // App kommt wieder in den Vordergrund. Den Start übernimmt die erste Meldung oben.

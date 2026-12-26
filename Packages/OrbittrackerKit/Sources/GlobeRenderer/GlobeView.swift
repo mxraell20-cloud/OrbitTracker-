@@ -111,7 +111,6 @@ public struct GlobeView: View {
                 Self.logger.error("Erde nicht geladen: \(error)")
             }
 
-
             // Wolken über der Erde. Das große Bild lädt im Hintergrund nach, damit die Erde nicht darauf
             // warten muss. Dafür hängen wir jetzt ein leeres Objekt in die Szene und die Wolken später daran.
             let cloudHolder = Entity()
@@ -137,13 +136,12 @@ public struct GlobeView: View {
                 Self.logger.error("Gitter oder Grenzen nicht gebaut: \(error)")
             }
 
-            
         } update: { content in
             // Läuft jedes Mal, wenn sich `camera`, `date` oder `satellites` ändern.
             if let cameraEntity = entity(named: Self.cameraName, in: content) {
                 cameraEntity.look(at: .zero, from: camera.position, relativeTo: nil)
             }
-            
+
             // Gitter und Grenzen ein- oder ausblenden und beim Zoomen dünner machen.
             for (name, isShown) in [(MapLinesBuilder.gridName, showsGrid), (MapLinesBuilder.bordersName, showsBorders)] {
                 if let lines = entity(named: name, in: content) {
@@ -153,7 +151,7 @@ public struct GlobeView: View {
                     }
                 }
             }
-            
+
             // Positionen und Sonne nur neu berechnen, wenn die Zeit weitergesprungen ist, nicht bei jeder Fingerbewegung.
             let recalculate = renderMemory.lastDate != date
             renderMemory.lastDate = date

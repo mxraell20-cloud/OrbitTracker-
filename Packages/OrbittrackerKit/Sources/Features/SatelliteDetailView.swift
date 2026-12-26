@@ -42,13 +42,13 @@ struct SatelliteDetailView: View {
             }
             .navigationTitle(satellite.name)
             #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+                .navigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Schließen", systemImage: "xmark", action: onClose)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Schließen", systemImage: "xmark", action: onClose)
+                    }
                 }
-            }
         }
     }
 
@@ -107,4 +107,3 @@ struct SatelliteDetailView: View {
         LabeledContent(title, value: value)
     }
 }
-

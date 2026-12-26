@@ -29,7 +29,6 @@ struct OrbittrackerApp: App {
 
 // Vorschau in Xcode: zeigt Hauptbildschirm und Globus im Canvas neben dem Code.
 #Preview {
-   MainScreen()
+    MainScreen()
     GlobeView()
-    
 }

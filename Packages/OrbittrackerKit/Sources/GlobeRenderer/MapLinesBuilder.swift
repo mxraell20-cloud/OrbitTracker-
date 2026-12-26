@@ -5,7 +5,6 @@ import RealityKit
 /// Baut das Gitternetz und die Ländergrenzen auf der Erde.
 @MainActor
 enum MapLinesBuilder {
-
     static let gridName = "Grid"
     static let bordersName = "Borders"
 
@@ -139,7 +138,7 @@ enum MapLinesBuilder {
 
         let steps = max(Int(degrees * pointsPerDegree), 1)
 
-        return (0...steps).map { step in
+        return (0 ... steps).map { step in
             let fraction = Double(step) / Double(steps)
 
             return ScenePositionConverter.position(
@@ -166,4 +165,3 @@ enum MapLinesBuilder {
         return material
     }
 }
-

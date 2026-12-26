@@ -47,4 +47,3 @@ enum SatelliteGroup: String, CaseIterable, Identifiable {
         self != .starlink
     }
 }
-

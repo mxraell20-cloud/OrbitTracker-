@@ -86,7 +86,7 @@ struct OrbitDataDownloaderTests {
     }
 
     /// Offline und noch nie geladen: Es kommt der Fehler `noCachedData`.
-    @Test func offlineWithoutCacheReportsMissingData() async throws {
+    @Test func offlineWithoutCacheReportsMissingData() async {
         StubURLProtocol.respond { _ in Issue.record("Offline darf nichts geladen werden"); throw URLError(.badURL) }
 
         await #expect(throws: OrbitDataDownloader.FetchError.self) {

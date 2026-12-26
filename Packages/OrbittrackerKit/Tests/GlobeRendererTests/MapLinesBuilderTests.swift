@@ -3,7 +3,7 @@ import RealityKit
 import simd
 import Testing
 
-/// Prüft Gitter, Ländergrenzen, anpassbare Bahnring-Schläuche 
+/// Prüft Gitter, Ländergrenzen, anpassbare Bahnring-Schläuche
 ///
 /// So funktionieren Tests: `@Test` markiert eine Testfunktion, `#expect(…)` prüft, ob eine Aussage stimmt.
 /// Stimmt sie nicht, schlägt der Test fehl. Starten mit `swift test` im Terminal oder ⌘U in Xcode.
@@ -56,6 +56,4 @@ struct MapLinesBuilderTests {
         tube.setRadii([0.01, 0.01, 0.01])
         #expect(abs(tube.resource.bounds.extents.y - thick / 10) < 1e-4)
     }
-
-
 }
