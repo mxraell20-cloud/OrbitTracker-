@@ -25,10 +25,7 @@ struct SideMenu: View {
     @Binding var showsGrid: Bool
     /// Schalter für die Ländergrenzen.
     @Binding var showsBorders: Bool
-    /// Schalter für den blauen Punkt am eigenen Standort.
-    @Binding var showsUserLocation: Bool
-    /// `true`, wenn der Nutzer die Standortfreigabe abgelehnt hat. Dann zeigen wir einen Hinweis.
-    let isLocationDenied: Bool
+
 
     var body: some View {
         // `ZStack` legt Ansichten übereinander, hier: Abdunklung unten, Menü oben rechts.
@@ -69,19 +66,14 @@ struct SideMenu: View {
                             }
                         }
 
-                        // Zweiter Abschnitt: was außer den Satelliten auf der Erde zu sehen ist.
+                        // Zweiter okeAbschnitt: was außer den Satelliten auf der Erde zu sehen ist.
                         Text("Anzeige")
                             .font(.title3.bold())
                             .padding(.top, 24)
                             .padding(.bottom, 4)
                         displayToggle("Gitter", systemImage: "globe", isOn: $showsGrid)
                         displayToggle("Ländergrenzen", systemImage: "map", isOn: $showsBorders)
-                        displayToggle("Mein Standort", systemImage: "location.fill", isOn: $showsUserLocation)
-                        if showsUserLocation, isLocationDenied {
-                            Text("Standort nicht erlaubt. Ändern in Einstellungen › Orbittracker › Standort.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+
                     }
                     .padding(.horizontal)
                 }

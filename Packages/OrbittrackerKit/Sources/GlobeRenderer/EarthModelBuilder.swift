@@ -70,7 +70,7 @@ enum EarthModelBuilder {
 
         nightLights.name = "NightLights"
         // 0,1 % größer als die Erde, damit die Lichter knapp über der Oberfläche liegen und nicht flackern.
-        nightLights.scale = SIMD3<Float>(repeating: 1.001)
+        nightLights.scale = SIMD3<Float>(repeating: 1.003)
 
         // Als Kind der Erde anhängen: Die Lichter bewegen sich so immer mit der Erde mit.
         earth.addChild(nightLights)

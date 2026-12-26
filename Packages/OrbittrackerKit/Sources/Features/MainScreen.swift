@@ -6,7 +6,6 @@ import SwiftUI
 ///
 /// - Stellt Globus, Uhrzeit, Menü-Knopf und Quellenhinweis übereinander.
 /// - Merkt sich die Schalter für Gitter, Ländergrenzen und eigenen Standort.
-/// - Liest den Standort nur, solange „Mein Standort“ eingeschaltet ist.
 /// - Lässt die Uhr jede Sekunde weiterlaufen und die Satelliten mitziehen.
 /// - Merkt sich, welche Gruppen eingeschaltet sind.
 /// - Prüft beim Start, beim Zurückkehren in den Vordergrund und wenn wieder Internet da ist,
@@ -19,7 +18,6 @@ import SwiftUI
 public struct MainScreen: View {
     @State private var groupLoader = SatelliteGroupLoader()
     @State private var isMenuOpen = false
-    @State private var locationTracker = UserLocationTracker()
     /// Uhrzeit, für die die Satelliten gezeichnet und die oben angezeigt wird. Springt jede Sekunde weiter.
     @State private var now = Date()
     /// Katalognummer des angetippten Satelliten, oder `nil`, wenn keiner ausgewählt ist.
@@ -38,7 +36,6 @@ public struct MainScreen: View {
     // Schalter aus dem Menü. Bleiben nach einem Neustart erhalten.
     @AppStorage("showsGrid") private var showsGrid = false
     @AppStorage("showsBorders") private var showsBorders = true
-    @AppStorage("showsUserLocation") private var showsUserLocation = false
     /// Ob die App gerade im Vordergrund (`.active`) oder im Hintergrund ist. Kommt vom System.
     @Environment(\.scenePhase) private var scenePhase
 
@@ -56,7 +53,6 @@ public struct MainScreen: View {
                 date: now,
                 showsGrid: showsGrid,
                 showsBorders: showsBorders,
-                userLocation: showsUserLocation ? locationTracker.coordinate : nil,
                 selection: tappedSatelliteID,
                 focus: $focusedSatelliteID
             )
@@ -86,9 +82,7 @@ public struct MainScreen: View {
                     expandedGroups: $expandedGroups,
                     onSelect: { satellite, group in show(satellite, in: group) },
                     showsGrid: $showsGrid,
-                    showsBorders: $showsBorders,
-                    showsUserLocation: $showsUserLocation,
-                    isLocationDenied: locationTracker.isDenied
+                    showsBorders: $showsBorders
                 )
             }
         }
@@ -124,15 +118,7 @@ public struct MainScreen: View {
                 await groupLoader.update(enabledGroups)
             }
         }
-        // `task(id:)` startet neu, wenn sich `showsUserLocation` ändert. Beim Ausschalten wird die alte
-        // Aufgabe abgebrochen, damit endet auch das Lesen des Standorts.
-        .task(id: showsUserLocation) {
-            if showsUserLocation {
-                await locationTracker.track()
-            } else {
-                locationTracker.stop()
-            }
-        }
+    
         // Läuft, wenn die App in den Vordergrund oder Hintergrund wechselt.
         .onChange(of: scenePhase) { _, phase in
             // App kommt wieder in den Vordergrund. Den Start übernimmt die erste Meldung oben.

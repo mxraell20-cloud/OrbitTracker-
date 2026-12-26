@@ -28,8 +28,6 @@ public struct GlobeView: View {
     private let showsGrid: Bool
     /// Ländergrenzen zeigen.
     private let showsBorders: Bool
-    /// Eigener Standort für den blauen Punkt, oder `nil`, wenn er nicht gezeigt werden soll.
-    private let userLocation: GeoCoordinate?
     /// Katalognummer des ausgewählten Satelliten. `@Binding` heißt: Der Wert gehört `MainScreen`,
     /// dieser View darf ihn lesen und ändern.
     @Binding private var selection: UInt?
@@ -64,7 +62,6 @@ public struct GlobeView: View {
         date: Date = Date(),
         showsGrid: Bool = false,
         showsBorders: Bool = false,
-        userLocation: GeoCoordinate? = nil,
         selection: Binding<UInt?> = .constant(nil),
         focus: Binding<UInt?> = .constant(nil)
     ) {
@@ -72,8 +69,6 @@ public struct GlobeView: View {
         self.date = date
         self.showsGrid = showsGrid
         self.showsBorders = showsBorders
-        self.userLocation = userLocation
-        // `_selection` ist das Binding selbst, `selection` wäre nur sein Wert.
         _selection = selection
         _focus = focus
     }
@@ -116,14 +111,6 @@ public struct GlobeView: View {
                 Self.logger.error("Erde nicht geladen: \(error)")
             }
 
-            // Leuchtrand der Atmosphäre. Richtet sich sofort zur Kamera aus.
-            do {
-                let atmosphere = try AtmosphereGlowBuilder.make()
-                AtmosphereGlowBuilder.follow(atmosphere, cameraPosition: camera.position)
-                content.add(atmosphere)
-            } catch {
-                Self.logger.error("Atmosphäre nicht gebaut: \(error)")
-            }
 
             // Wolken über der Erde. Das große Bild lädt im Hintergrund nach, damit die Erde nicht darauf
             // warten muss. Dafür hängen wir jetzt ein leeres Objekt in die Szene und die Wolken später daran.
@@ -150,16 +137,13 @@ public struct GlobeView: View {
                 Self.logger.error("Gitter oder Grenzen nicht gebaut: \(error)")
             }
 
-            // Blauer Punkt für den eigenen Standort. Zuerst unsichtbar.
-            content.add(UserLocationMarker.make())
+            
         } update: { content in
             // Läuft jedes Mal, wenn sich `camera`, `date` oder `satellites` ändern.
             if let cameraEntity = entity(named: Self.cameraName, in: content) {
                 cameraEntity.look(at: .zero, from: camera.position, relativeTo: nil)
             }
-            if let atmosphere = entity(named: AtmosphereGlowBuilder.name, in: content) {
-                AtmosphereGlowBuilder.follow(atmosphere, cameraPosition: camera.position)
-            }
+            
             // Gitter und Grenzen ein- oder ausblenden und beim Zoomen dünner machen.
             for (name, isShown) in [(MapLinesBuilder.gridName, showsGrid), (MapLinesBuilder.bordersName, showsBorders)] {
                 if let lines = entity(named: name, in: content) {
@@ -169,9 +153,7 @@ public struct GlobeView: View {
                     }
                 }
             }
-            if let marker = entity(named: UserLocationMarker.name, in: content) {
-                UserLocationMarker.update(marker, coordinate: userLocation, cameraPosition: camera.position)
-            }
+            
             // Positionen und Sonne nur neu berechnen, wenn die Zeit weitergesprungen ist, nicht bei jeder Fingerbewegung.
             let recalculate = renderMemory.lastDate != date
             renderMemory.lastDate = date

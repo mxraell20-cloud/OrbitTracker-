@@ -1,18 +1,10 @@
+
 import GlobeRenderer
 
-/// Die Satellitengruppen, die man im Menü ein- und ausschalten kann.
-///
-/// - Gibt jeder Gruppe einen Namen fürs Menü.
-/// - Kennt den passenden Gruppennamen bei CelesTrak.
-/// - Gibt jeder Gruppe ihre Farbe.
-///
-/// `String` hinter dem Namen heißt: Jeder Fall hat einen Text als Rohwert (`rawValue`), z. B. "gps".
-/// So lassen sich die eingeschalteten Gruppen als Text speichern.
+/// Die Satellitengruppen, die im Menü angezeigt werden.
 enum SatelliteGroup: String, CaseIterable, Identifiable {
     case stations
     case gps
-    case galileo
-    case weather
     case science
     case starlink
 
@@ -25,20 +17,16 @@ enum SatelliteGroup: String, CaseIterable, Identifiable {
         switch self {
         case .stations: "Raumstationen"
         case .gps: "GPS"
-        case .galileo: "Galileo"
-        case .weather: "Wetter"
         case .science: "Wissenschaft"
         case .starlink: "Starlink"
         }
     }
 
-    /// Name der Gruppe bei CelesTrak. Er steht in der Internetadresse, z. B. `GROUP=gps-ops`.
+    /// Name der Gruppe bei CelesTrak.
     var celesTrakGroup: String {
         switch self {
         case .stations: "stations"
         case .gps: "gps-ops"
-        case .galileo: "galileo"
-        case .weather: "weather"
         case .science: "science"
         case .starlink: "starlink"
         }
@@ -48,17 +36,15 @@ enum SatelliteGroup: String, CaseIterable, Identifiable {
     var color: SatelliteColor {
         switch self {
         case .stations: .yellow
-        case .gps: .green
-        case .galileo: .blue
-        case .weather: .cyan
-        case .science: .purple
+        case .gps: .blue
+        case .science: .green
         case .starlink: .orange
         }
     }
 
-    /// Ob die Gruppe schon eingeschaltet werden kann.
-    /// Starlink hat Tausende Satelliten. Das geht erst mit einem gemeinsamen Mesh (Aufgabe 5).
+    /// Starlink ist vorerst noch nicht verfügbar.
     var isAvailable: Bool {
         self != .starlink
     }
 }
+

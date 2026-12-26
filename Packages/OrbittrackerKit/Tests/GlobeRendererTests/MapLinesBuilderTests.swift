@@ -3,7 +3,7 @@ import RealityKit
 import simd
 import Testing
 
-/// Prüft Gitter, Ländergrenzen, anpassbare Bahnring-Schläuche und den Atmosphärenrand.
+/// Prüft Gitter, Ländergrenzen, anpassbare Bahnring-Schläuche 
 ///
 /// So funktionieren Tests: `@Test` markiert eine Testfunktion, `#expect(…)` prüft, ob eine Aussage stimmt.
 /// Stimmt sie nicht, schlägt der Test fehl. Starten mit `swift test` im Terminal oder ⌘U in Xcode.
@@ -57,12 +57,5 @@ struct MapLinesBuilderTests {
         #expect(abs(tube.resource.bounds.extents.y - thick / 10) < 1e-4)
     }
 
-    /// Aus doppeltem Erdradius Abstand muss die Scheibe 2 / √3 ≈ 1,155-mal so groß sein wie die Erde,
-    /// damit ihr Innenkreis genau am Erdrand liegt.
-    @Test func atmosphereDiscMatchesEarthEdge() throws {
-        let disc = try AtmosphereGlowBuilder.make()
-        AtmosphereGlowBuilder.follow(disc, cameraPosition: SIMD3(0, 0, 2))
-        let expected = 2 * (2 / Float(3).squareRoot()) * (1 + AtmosphereGlowBuilder.glowWidth)
-        #expect(abs(disc.scale.x - expected) < 1e-4)
-    }
+
 }
